@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vegi - Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#00210b",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e1e8fd",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bccbb9",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "outline": "#6d7b6c",
+                    "surface-container-low": "#f1f3ff",
+                    "on-background": "#141b2b",
+                    "secondary-fixed": "#a6f4b5",
+                    "on-tertiary-container": "#5c3800",
+                    "tertiary-container": "#ef9900",
+                    "inverse-surface": "#293040",
+                    "inverse-on-surface": "#edf0ff",
+                    "on-primary-fixed-variant": "#005321",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "primary-fixed": "#6bff8f",
+                    "tertiary": "#855300",
+                    "secondary": "#1f6c3a",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#22c55e",
+                    "on-primary-container": "#004b1e",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#dce2f7",
+                    "secondary-fixed-dim": "#8bd79b",
+                    "secondary-container": "#a4f1b2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#141b2b",
+                    "on-surface-variant": "#3d4a3d",
+                    "on-primary-fixed": "#002109",
+                    "on-secondary-container": "#24703e",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-tint": "#006e2f",
+                    "surface-container": "#e9edff",
+                    "surface": "#f9f9ff",
+                    "primary": "#006e2f",
+                    "background": "#f9f9ff",
+                    "inverse-primary": "#4ae176",
+                    "surface-dim": "#d3daef",
+                    "primary-fixed-dim": "#4ae176",
+                    "on-secondary-fixed-variant": "#005226",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-variant": "#dce2f7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "32px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "card-gap": "20px",
+                    "sidebar-width": "280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["Geist"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "mono-data": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 8px -2px rgba(0, 110, 47, 0.02);
+        }
+        .sidebar-active {
+            border-left: 4px solid #006e2f;
+            background: rgba(34, 197, 94, 0.1);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-background selection:bg-primary-container/30">
+<!-- Desktop Navigation Drawer -->
+<aside class="hidden md:flex w-sidebar-width h-screen fixed left-0 top-0 bg-surface/70 backdrop-blur-xl border-r border-white/40 flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">AgriTech Pro</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">v2.4.0</p>
+</div>
+<nav class="flex-1 flex flex-col space-y-1">
+<!-- Active State: Dashboard -->
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-primary font-bold border-l-4 border-primary bg-primary-container/20" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="barcode_scanner">barcode_scanner</span>
+<span class="font-body-lg">Scan Vegetable</span>
+</a>
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="science">science</span>
+<span class="font-body-lg">Disease Lab</span>
+</a>
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="nutrition">nutrition</span>
+<span class="font-body-lg">Nutritional Data</span>
+</a>
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="assessment">assessment</span>
+<span class="font-body-lg">Reports</span>
+</a>
+<a class="flex items-center px-6 py-4 transition-all duration-300 text-on-surface-variant hover:bg-surface-container-high mt-auto" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-body-lg">Settings</span>
+</a>
+</nav>
+<div class="px-6 pt-8 border-t border-white/20">
+<div class="flex items-center gap-3">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional headshot of a smiling agricultural technologist in a bright, modern office setting. High-key natural lighting illuminates his face, emphasizing a clean and authoritative look. The background is softly blurred with hints of lush indoor plants and sleek glass partitions, maintaining a premium SaaS brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfzTgfve1St13OWS1eX2r5EXJYbfhJfvd8rdPjnJQ_mDveEZZMm83XSeXa6HrwXJnWHXo_6GvuyDX6BS_B_6ur7R2xuuDaurODYjgLEy1v9D6j7KqkoHNfmZBMcI-JLwsf7ujzWg62-jG_RGL78BpGG8P8Rjb3s13BgNrLCZaPTC04U4AFiem5_kjyYcd3tE0NwxkNV7iTi_4Uvkx_BrYUL_L3h-vDcFcun8-Jg-FmcH45JuOQBZ-0dSh7wGmCZHk2HTUPZaaHVQ"/>
+<div>
+<p class="font-title-md text-body-lg font-bold text-primary">AgriTech Pro</p>
+<p class="text-body-sm text-on-surface-variant">Premium Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-sidebar-width min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-container-padding h-20 w-full sticky top-0 z-40 bg-surface/70 backdrop-blur-xl border-b border-white/40">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Vegi</h2>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-2.5 pl-11 pr-4 focus:ring-2 focus:ring-primary/20 font-body-sm transition-all" placeholder="Search vegetables, diseases, or reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full cursor-pointer hover:opacity-80 active:scale-95 transition-all" data-alt="A portrait of a senior agronomy expert wearing a light linen shirt, looking confident against a background of high-tech hydroponic vertical farms. The lighting is crisp and cool, reflecting a sterile laboratory environment. The image uses a palette of soft whites and deep vibrant greens to align with the organic tech brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx7SLIWN7_XKvg1RNYFv3qxyrn9i7wiyy1_W1EMWuI7uRpf3jlflLuVvYedUKNC1zLWLlpwQLVqe_29GPn1O0rHKk-2FECWhb_nVnD1HW6SdLXMinnmod_I-b_aZz0rPGIJiGNiNPaXhct-Mbs0Av2bmut5MF1oFr8buQ1jw5qRvpozFnVPfUdmv9hslIEH2_NK-7J3S-qFm93SjaLbiJdonEZ5n1DXjY42jspCXd7t0-Bemq4-zIF8B1_--P0M5X6Pc0-cgEKow"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-container-padding flex-1">
+<!-- Quick Stats Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter">
+<!-- Stat 1 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-container/20 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</div>
+<span class="text-primary font-bold text-body-sm">+12%</span>
+</div>
+<div class="mt-4">
+<p class="text-on-surface-variant font-label-caps text-label-caps">Total Analyses</p>
+<h3 class="font-headline-lg text-primary mt-1">1,284</h3>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-secondary-container/30 text-secondary">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+</div>
+<span class="text-secondary font-bold text-body-sm">Optimal</span>
+</div>
+<div class="mt-4">
+<p class="text-on-surface-variant font-label-caps text-label-caps">Fresh Vegetables</p>
+<h3 class="font-headline-lg text-secondary mt-1">94.2%</h3>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-error-container/40 text-error">
+<span class="material-symbols-outlined" data-icon="coronavirus">coronavirus</span>
+</div>
+<span class="text-error font-bold text-body-sm">-2.4%</span>
+</div>
+<div class="mt-4">
+<p class="text-on-surface-variant font-label-caps text-label-caps">Spoiled / At Risk</p>
+<h3 class="font-headline-lg text-error mt-1">18</h3>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-tertiary-container/30 text-tertiary">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+</div>
+<div class="flex gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+</div>
+</div>
+<div class="mt-4">
+<p class="text-on-surface-variant font-label-caps text-label-caps">Quality Score</p>
+<h3 class="font-headline-lg text-on-surface mt-1">A+ <span class="text-body-lg font-normal text-on-surface-variant">/ 98</span></h3>
+</div>
+</div>
+</section>
+<!-- Main Interactive Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Chart Area -->
+<div class="lg:col-span-2 glass-card rounded-2xl p-8 relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Quality Trends</h3>
+<p class="text-body-sm text-on-surface-variant">Real-time health monitoring over last 30 days</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps hover:bg-primary-container/20 transition-all">Weekly</button>
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps transition-all">Monthly</button>
+</div>
+</div>
+<!-- SVG Chart Mock -->
+<div class="h-64 w-full relative">
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<!-- Gradient Area -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#22c55e" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q100,80 200,120 T400,60 T600,100 T800,40 L800,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<path d="M0,150 Q100,80 200,120 T400,60 T600,100 T800,40" fill="none" stroke="#006e2f" stroke-linecap="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle cx="200" cy="120" fill="#006e2f" r="4"></circle>
+<circle cx="400" cy="60" fill="#006e2f" r="4"></circle>
+<circle cx="600" cy="100" fill="#006e2f" r="4"></circle>
+</svg>
+<!-- Grid Lines (CSS) -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 border-b border-outline">
+<div class="border-t border-outline h-0 w-full"></div>
+<div class="border-t border-outline h-0 w-full"></div>
+<div class="border-t border-outline h-0 w-full"></div>
+<div class="border-t border-outline h-0 w-full"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant">Day 01</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Day 10</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Day 20</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Day 30</span>
+</div>
+</div>
+<!-- Activity & Insights -->
+<div class="flex flex-col gap-gutter">
+<!-- Recent Activity -->
+<div class="glass-card rounded-2xl p-6 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface mb-6">Recent Activity</h3>
+<div class="space-y-6">
+<div class="flex gap-4 items-start relative">
+<div class="absolute left-3.5 top-8 bottom-0 w-px bg-outline-variant/40"></div>
+<div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center text-primary z-10">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="text-body-lg font-medium text-on-surface">Tomato scanned</p>
+<p class="text-body-sm text-on-surface-variant">5m ago • Grade A Quality</p>
+</div>
+</div>
+<div class="flex gap-4 items-start relative">
+<div class="absolute left-3.5 top-8 bottom-0 w-px bg-outline-variant/40"></div>
+<div class="w-7 h-7 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary z-10">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-body-lg font-medium text-on-surface">Spinach Alert</p>
+<p class="text-body-sm text-on-surface-variant">2h ago • Wilting detected</p>
+</div>
+</div>
+<div class="flex gap-4 items-start relative">
+<div class="w-7 h-7 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary z-10">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<p class="text-body-lg font-medium text-on-surface">Batch Report</p>
+<p class="text-body-sm text-on-surface-variant">4h ago • Export ready</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-label-caps text-label-caps hover:bg-primary-container/10 rounded-lg transition-colors">View All History</button>
+</div>
+<!-- AI Insights -->
+<div class="bg-primary text-on-primary rounded-2xl p-6 relative overflow-hidden shadow-lg shadow-primary/20">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest opacity-80">AI Insight</span>
+</div>
+<h4 class="text-title-md font-bold leading-tight mb-2">Shelf-life Optimization</h4>
+<p class="text-body-lg opacity-90">Tip: Store greens at 4°C for 2x shelf life. Current batch temperature is 6.2°C.</p>
+<button class="mt-4 bg-white/20 backdrop-blur text-white px-4 py-2 rounded-xl text-body-sm font-medium hover:bg-white/30 transition-all active:scale-95">Apply Optimization</button>
+</div>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="w-full py-12 grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-7xl mx-auto border-t border-outline-variant mt-12">
+<div>
+<h5 class="font-title-md text-title-md font-bold text-primary mb-2">Vegi</h5>
+<p class="text-on-surface-variant font-body-sm max-w-xs">© 2024 Vegi. Precision Agriculture Systems. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end">
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface/80 backdrop-blur-2xl border-t border-white/40 shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+<span class="font-label-caps text-label-caps">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Analysis</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Account</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) - Contextual for Dashboard -->
+<button class="fixed right-6 bottom-24 md:bottom-10 z-40 bg-primary text-on-primary w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-110 active:scale-90 transition-all group">
+<span class="material-symbols-outlined text-3xl" data-icon="add_a_photo">add_a_photo</span>
+<span class="absolute right-16 bg-primary text-white px-4 py-2 rounded-xl text-body-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">New Scan</span>
+</button>
+<script>
+        // Micro-interactions and Shimmer Effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const shimmer = document.createElement('div');
+                    shimmer.className = 'absolute inset-0 shimmer pointer-events-none rounded-xl';
+                    card.appendChild(shimmer);
+                    setTimeout(() => shimmer.remove(), 2000);
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vegi | Secure Authentication</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#00210b",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e1e8fd",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#bccbb9",
+                      "on-error": "#ffffff",
+                      "error": "#ba1a1a",
+                      "outline": "#6d7b6c",
+                      "surface-container-low": "#f1f3ff",
+                      "on-background": "#141b2b",
+                      "secondary-fixed": "#a6f4b5",
+                      "on-tertiary-container": "#5c3800",
+                      "tertiary-container": "#ef9900",
+                      "inverse-surface": "#293040",
+                      "inverse-on-surface": "#edf0ff",
+                      "on-primary-fixed-variant": "#005321",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-fixed": "#6bff8f",
+                      "tertiary": "#855300",
+                      "secondary": "#1f6c3a",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#22c55e",
+                      "on-primary-container": "#004b1e",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#dce2f7",
+                      "secondary-fixed-dim": "#8bd79b",
+                      "secondary-container": "#a4f1b2",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#141b2b",
+                      "on-surface-variant": "#3d4a3d",
+                      "on-primary-fixed": "#002109",
+                      "on-secondary-container": "#24703e",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary-fixed": "#ffddb8",
+                      "surface-tint": "#006e2f",
+                      "surface-container": "#e9edff",
+                      "surface": "#f9f9ff",
+                      "primary": "#006e2f",
+                      "background": "#f9f9ff",
+                      "inverse-primary": "#4ae176",
+                      "surface-dim": "#d3daef",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-secondary-fixed-variant": "#005226",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-variant": "#dce2f7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "32px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "card-gap": "20px",
+                      "sidebar-width": "280px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "title-md": ["Inter"],
+                      "mono-data": ["Geist"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px -10px rgba(0, 110, 47, 0.08);
+        }
+        .auth-grid {
+            display: grid;
+            grid-template-rows: 40vh auto;
+        }
+        @media (min-width: 768px) {
+            .auth-grid {
+                grid-template-rows: none;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background font-body-lg text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<main class="min-h-screen auth-grid">
+<!-- Visual Section (Top on mobile, Left on desktop) -->
+<section class="relative overflow-hidden bg-secondary-fixed flex flex-col justify-center items-center p-container-padding">
+<!-- Background Image with prompt -->
+<div class="absolute inset-0 z-0">
+<img alt="Precision Agriculture Background" class="w-full h-full object-cover opacity-60 mix-blend-multiply" data-alt="A high-precision aerial shot of a technologically advanced vertical farm with lush green crops illuminated by soft ambient lighting. The scene uses a professional light-mode aesthetic with a palette of deep forest greens and bright primary greens. Glowing digital overlays of biological data points and spline curves hover over the plants, creating a futuristic yet organic atmosphere. The lighting is crisp and natural, highlighting the clean laboratory-like environment of modern agriculture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh93WFIGhT-JKvwKHGWUNqURGd67tPDlE5UczSg4ng-jQLeKP_WbX37dwhOIM5KgsMUQ8lNxPNT_MtQfWwjZTqFZSiUqz3dWmyz8_0gZhyizO7RQQ_KounEn6bqy2Aqv2Vjfuxi6Ycn6nyyHruzwgm690itmBx5KEdK1AbERf-XtD9CmACdt_e82eUUsTqITze1DXjtQV4ar6nZSCd6Q9Z8IP_18XTbxDZq3a7igbYMQkqr6AaWNHhhfYKm-ZzvBxSPOoLUhx-EA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-secondary-fixed/80 via-transparent to-transparent"></div>
+</div>
+<!-- Brand Content -->
+<div class="relative z-10 text-center md:text-left max-w-md w-full">
+<img alt="Verdant Intelligence Logo" class="h-16 w-16 mb-8 mx-auto md:mx-0 drop-shadow-lg" src="data:image/png;base64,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"/>
+<h1 class="font-display-lg text-display-lg text-on-secondary-fixed leading-tight mb-4">
+                    The Future of <span class="text-primary underline decoration-primary-container underline-offset-8">Precision</span> Farming.
+                </h1>
+<p class="font-body-lg text-on-surface-variant max-w-sm mx-auto md:mx-0">
+                    Harness artificial intelligence to diagnose crop health, optimize nutrition, and scale your yield with precision biology.
+                </p>
+<!-- Micro-interaction: Animated pulse indicator -->
+<div class="mt-12 flex items-center gap-4 justify-center md:justify-start">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<span class="font-mono-data text-mono-data uppercase tracking-widest text-secondary">AI Diagnostic Active</span>
+</div>
+</div>
+</section>
+<!-- Form Section (Bottom on mobile, Right on desktop) -->
+<section class="flex items-center justify-center p-8 lg:p-24 bg-surface">
+<div class="w-full max-w-md space-y-8" id="auth-container">
+<!-- Glassmorphism Card for Form -->
+<div class="glass-panel ambient-shadow rounded-xl p-8 transition-all duration-500">
+<!-- Form Header -->
+<div class="text-center mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface" id="form-title">Welcome Back</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2" id="form-subtitle">Log in to manage your precision crops</p>
+</div>
+<!-- Tabs Switcher (Login/Signup) -->
+<div class="flex p-1 bg-surface-container-low rounded-lg mb-8">
+<button class="flex-1 py-2 rounded-md font-label-caps text-label-caps transition-all bg-white shadow-sm text-primary" id="btn-tab-login" onclick="toggleAuth('login')">LOG IN</button>
+<button class="flex-1 py-2 rounded-md font-label-caps text-label-caps transition-all text-on-surface-variant hover:text-on-surface" id="btn-tab-signup" onclick="toggleAuth('signup')">SIGN UP</button>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-5" method="POST" onsubmit="return false">
+<div class="hidden animate-in fade-in slide-in-from-top-2 duration-300" id="name-field">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="full-name">FULL NAME</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="person">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white/50 border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary-container/20 focus:border-primary transition-all outline-none" id="full-name" name="full-name" placeholder="Alex Rivers" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="email">BUSINESS EMAIL</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="mail">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white/50 border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary-container/20 focus:border-primary transition-all outline-none" id="email" name="email" placeholder="alex@agritech.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="password">PASSWORD</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="lock">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white/50 border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary-container/20 focus:border-primary transition-all outline-none" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div class="flex items-center justify-between" id="login-extras">
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary border-outline-variant rounded focus:ring-primary" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">Remember device</label>
+</div>
+<a class="font-body-sm text-body-sm text-primary font-semibold hover:underline" href="#">Forgot?</a>
+</div>
+<button class="w-full relative overflow-hidden bg-primary text-on-primary py-4 rounded-lg font-title-md text-title-md hover:bg-primary/90 active:scale-[0.98] transition-all shadow-lg group" id="submit-btn" type="submit">
+<span id="submit-text">Enter Dashboard</span>
+<div class="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative my-10">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant"></div></div>
+<div class="relative flex justify-center"><span class="bg-surface px-4 font-label-caps text-label-caps text-outline">OR CONTINUE WITH</span></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low transition-colors">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1CGZI2hJEwov6fyrUF9drX3OoQTYkAFhFRSpBfxEfX6uhmY7MF2DYkkt7IkF1E9fNMMHqxoIRtvX3ucHqwSe_lFTbxZTSZ5CO7z31-7Psjtf1Mm7pmyDo1WZnhs7MEzgDbidNMBLgU0kTgc2WCtQcClbDqi0CtLldgID8-TdWqWZgURHSoJZarF2ePwAxfqLrRBu_cSzE0huvVM_7Ty1Qmz8fLZ_FVApNmkguSZkTnnyOCoQyORWh64oXjzKeClHteqP7JqH6bw"/>
+                            Google
+                        </button>
+<button class="flex items-center justify-center gap-3 py-3 border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="apple">ios</span>
+                            Apple
+                        </button>
+</div>
+</div>
+<!-- Footer Text -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant">
+                    © 2024 Vegi. Precision Agriculture Systems.<br/>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a> • <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</p>
+</div>
+</section>
+</main>
+<script>
+        function toggleAuth(mode) {
+            const container = document.getElementById('auth-container');
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+            const submitText = document.getElementById('submit-text');
+            const nameField = document.getElementById('name-field');
+            const loginExtras = document.getElementById('login-extras');
+            
+            const btnLogin = document.getElementById('btn-tab-login');
+            const btnSignup = document.getElementById('btn-tab-signup');
+
+            if (mode === 'signup') {
+                title.innerText = 'Create Account';
+                subtitle.innerText = 'Join the precision agriculture network';
+                submitText.innerText = 'Start Free Trial';
+                nameField.classList.remove('hidden');
+                loginExtras.classList.add('hidden');
+                
+                btnSignup.classList.add('bg-white', 'shadow-sm', 'text-primary');
+                btnSignup.classList.remove('text-on-surface-variant');
+                btnLogin.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+                btnLogin.classList.add('text-on-surface-variant');
+            } else {
+                title.innerText = 'Welcome Back';
+                subtitle.innerText = 'Log in to manage your precision crops';
+                submitText.innerText = 'Enter Dashboard';
+                nameField.classList.add('hidden');
+                loginExtras.classList.remove('hidden');
+
+                btnLogin.classList.add('bg-white', 'shadow-sm', 'text-primary');
+                btnLogin.classList.remove('text-on-surface-variant');
+                btnSignup.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+                btnSignup.classList.add('text-on-surface-variant');
+            }
+
+            // Visual feedback
+            container.classList.add('scale-[0.98]', 'opacity-80');
+            setTimeout(() => {
+                container.classList.remove('scale-[0.98]', 'opacity-80');
+            }, 200);
+        }
+
+        // Add subtle mouse move effect to background
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) / 100;
+            const moveY = (e.clientY - window.innerHeight / 2) / 100;
+            const bg = document.querySelector('section.bg-secondary-fixed div img');
+            if(bg) {
+                bg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "vegetable-analysis-platform",
+  "version": "1.0.0",
+  "description": "Vegi — AI-powered vegetable analysis platform",
+  "scripts": {
+    "start:client": "cd client && npm run dev",
+    "start:server": "cd server && source venv/bin/activate && python app.py",
+    "install:all": "cd client && npm install && cd ../server && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt"
+  }
+}

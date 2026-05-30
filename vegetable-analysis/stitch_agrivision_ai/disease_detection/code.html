@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vegi - Disease Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00210b",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e1e8fd",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bccbb9",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#6d7b6c",
+                        "surface-container-low": "#f1f3ff",
+                        "on-background": "#141b2b",
+                        "secondary-fixed": "#a6f4b5",
+                        "on-tertiary-container": "#5c3800",
+                        "tertiary-container": "#ef9900",
+                        "inverse-surface": "#293040",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary-fixed": "#6bff8f",
+                        "tertiary": "#855300",
+                        "secondary": "#1f6c3a",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "on-primary-container": "#004b1e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#dce2f7",
+                        "secondary-fixed-dim": "#8bd79b",
+                        "secondary-container": "#a4f1b2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "on-surface-variant": "#3d4a3d",
+                        "on-primary-fixed": "#002109",
+                        "on-secondary-container": "#24703e",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-tint": "#006e2f",
+                        "surface-container": "#e9edff",
+                        "surface": "#f9f9ff",
+                        "primary": "#006e2f",
+                        "background": "#f9f9ff",
+                        "inverse-primary": "#4ae176",
+                        "surface-dim": "#d3daef",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-secondary-fixed-variant": "#005226",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-variant": "#dce2f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "card-gap": "20px",
+                        "sidebar-width": "280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "mono-data": ["Geist"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .ambient-shadow {
+            box-shadow: 0 20px 40px -10px rgba(0, 110, 47, 0.06), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .status-gradient {
+            background: linear-gradient(90deg, #ef9900, #ba1a1a);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-lg overflow-x-hidden">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface/70 backdrop-blur-xl border-r border-white/40 z-50 hidden md:flex flex-col py-8 shadow-md">
+<div class="px-6 mb-10">
+<h1 class="font-headline-lg text-headline-lg text-primary">AgriTech Pro</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Premium Plan v2.4.0</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center px-6 py-3 space-x-4 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-primary font-bold border-l-4 border-primary bg-primary-container/20 transition-all" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-body-lg text-body-lg">Disease Lab</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">barcode_scanner</span>
+<span class="font-body-lg text-body-lg">Scan Vegetable</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">nutrition</span>
+<span class="font-body-lg text-body-lg">Nutritional Data</span>
+</a>
+<a class="flex items-center px-6 py-3 space-x-4 text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-lg text-body-lg">Reports</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-outline-variant">
+<a class="flex items-center space-x-4 text-on-surface-variant hover:bg-surface-container-high p-2 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-[280px] min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-container-padding h-20 w-full sticky top-0 z-40 bg-surface/70 backdrop-blur-xl border-b border-white/40 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Disease Analysis Results</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block text-right">
+<p class="font-title-md text-title-md leading-none text-primary">Vegi</p>
+<p class="font-label-caps text-label-caps text-secondary uppercase">Analysis Mode</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeoTGIv6V_Le6dMmj7SVd1SqTzSUnWZkfwfMbNKxI5h9NqNyhELFdnSsQnwQcP7LCLnkoVyo7-MeXiGl7F8gFASX4e5uyhcmEq3co8vV5wnsf_-pdDEoS4IuL7PgM_DvFBIlUZ_xFaN0MVR7Ez3RvD2xEXTJXeu7YdI0k66rT_h4SvNm_RvfGC1fjf6Vx6Zmr_tqY6xI3g8DmDkal3RSndiuY3NFUJ3u5ZDqYYgboVhE5k3C267_iIgcUDr0SoitSz0X1Ztrl6CQ"/>
+</div>
+</div>
+</header>
+<div class="px-container-padding py-8 max-w-7xl mx-auto space-y-gutter">
+<!-- Hero Analysis Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Visual Diagnostic Canvas -->
+<div class="lg:col-span-8 glass-card rounded-xl overflow-hidden ambient-shadow relative min-h-[400px]">
+<img class="w-full h-full object-cover" data-alt="A high-resolution, macro photograph of a vibrant green bell pepper leaf showing distinct signs of bacterial spot disease. The leaf features small, dark, water-soaked lesions with chlorotic yellow halos scattered across its surface. The lighting is crisp and surgical, emphasizing the organic texture and the pathological details against a soft, clean laboratory-white background. Digital UI overlays include thin, glowing surgical lines and circular callouts highlighting the affected areas in a primary green and warning orange palette, maintaining a high-end SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3FEIiYklKDjgbaiIU0vOpMvWwZiLv4N-5h0F8vRvcTSxJ0n-kMV08eevNlkRIyC9UAeAiSm-MeTPfCF_HU7Z7Bd0nLqof-eNgRWrChGZLehUxSruLStXGDGFewOn9OjXfRaXjzTZmi0yFGXzoZN-2suZSHMCq6zBaxnxI3MV4nZY65CYqo65SaXLukiWNKygtoTpKEeYBE85xXMs9FsezAK3pbvSDI8pXCuTrfwMX7XUvlZiN4qYd1bdzdIfA55Wk-hZ9hsbXlQ"/>
+<!-- Callout Annotations -->
+<div class="absolute top-[30%] left-[40%] group">
+<div class="w-8 h-8 rounded-full border-2 border-tertiary-container bg-tertiary-container/20 pulse-glow flex items-center justify-center cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-tertiary-container"></div>
+</div>
+<div class="absolute top-10 -left-10 glass-card p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+<p class="font-mono-data text-mono-data text-tertiary">Primary Lesion: Cluster A</p>
+</div>
+</div>
+<div class="absolute bottom-[25%] right-[35%] group">
+<div class="w-8 h-8 rounded-full border-2 border-error bg-error/20 pulse-glow flex items-center justify-center cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</div>
+<div class="absolute -top-14 -left-20 glass-card p-3 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+<p class="font-mono-data text-mono-data text-error">Tissue Necrosis detected</p>
+</div>
+</div>
+<!-- Scan Overlay HUD -->
+<div class="absolute inset-0 border-[20px] border-white/5 pointer-events-none"></div>
+<div class="absolute top-4 right-4 glass-card px-4 py-2 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary pulse-glow"></span>
+<span class="font-mono-data text-mono-data text-primary">AI ENGINE ACTIVE</span>
+</div>
+</div>
+<!-- Diagnosis Summary Panel -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-card p-6 rounded-xl ambient-shadow flex-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-tertiary text-4xl">warning</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Bacterial Spot detected</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Xanthomonas campestris pv. vesicatoria</p>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SEVERITY INDEX</span>
+<span class="font-mono-data text-mono-data text-error font-bold">CRITICAL (74%)</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full status-gradient w-[74%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded-lg border border-white/40">
+<p class="font-label-caps text-label-caps text-on-surface-variant">CONFIDENCE</p>
+<p class="font-title-md text-title-md text-primary">98.2%</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-white/40">
+<p class="font-label-caps text-label-caps text-on-surface-variant">SPREAD RISK</p>
+<p class="font-title-md text-title-md text-tertiary">HIGH</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-title-md shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                                Download Full Report
+                            </button>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl ambient-shadow border-l-4 border-primary">
+<p class="font-label-caps text-label-caps text-primary mb-2">QUICK SUMMARY</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                            Detected early-stage bacterial spotting on 14% of the leaf surface. Immediate quarantine of the affected tray is recommended to prevent localized spore migration.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Detailed Actions Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Treatment Section -->
+<div class="glass-card p-8 rounded-xl ambient-shadow">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Suggested Treatments</h3>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Copper-Based Bactericides</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Apply Kocide 3000 at 0.5 lbs/acre during low humidity periods.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Actigard Foliar Spray</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plant activator treatment to boost systemic acquired resistance.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Pruning Protocol</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Remove symptomatic foliage using sterilized equipment only.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Prevention Section -->
+<div class="glass-card p-8 rounded-xl ambient-shadow">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Prevention Strategy</h3>
+</div>
+<div class="space-y-6">
+<div class="border-b border-outline-variant pb-4">
+<div class="flex justify-between items-center mb-1">
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Humidity Regulation</p>
+<span class="px-2 py-1 bg-primary-container/20 text-primary text-[10px] rounded font-bold">RECOMMENDED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maintain relative humidity below 70% to inhibit pathogen sporulation.</p>
+</div>
+<div class="border-b border-outline-variant pb-4">
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Crop Rotation</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Do not plant solanaceous crops in this sector for at least 2 seasons.</p>
+</div>
+<div class="pb-4">
+<p class="font-body-lg text-body-lg font-bold text-on-surface">Surface Sterilization</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deep clean irrigation lines with 10% bleach solution or specialized peroxide agent.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 px-container-padding bg-surface-container-lowest grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-7xl mx-auto border-t border-outline-variant">
+<div>
+<h4 class="font-title-md text-title-md font-bold text-primary mb-4">Vegi</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm mb-6">
+                    Harnessing state-of-the-art computer vision to secure the future of global food systems through precision diagnostics.
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-60">© 2024 Vegi. Precision Agriculture Systems.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 items-start md:justify-end">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-surface/80 backdrop-blur-2xl border-t border-white/40 shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="font-label-caps text-label-caps mt-1">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-label-caps mt-1">Analysis</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps mt-1">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Account</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for floating effect on cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>
